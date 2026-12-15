@@ -412,6 +412,10 @@ a:hover { color: var(--sunset); }
 }
 .article .post-tags li::marker { content: none; }
 
+/* 제품 대표 이미지 — 정방형 원본을 본문 폭에 맞게 줄임 */
+.article figure.product img { max-width: 430px; margin: 0 auto; }
+.article figure.product figcaption { max-width: 520px; margin-left: auto; margin-right: auto; }
+
 .table-scroll { overflow-x: auto; margin: 26px 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
 table.data {
   width: 100%; border-collapse: collapse; font-size: 14.6px; min-width: 520px;
