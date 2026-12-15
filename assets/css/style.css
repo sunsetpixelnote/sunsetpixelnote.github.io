@@ -395,6 +395,23 @@ a:hover { color: var(--sunset); }
 .article .summary ul { margin: 8px 0 0; padding-left: 18px; }
 .article .summary li { margin: 5px 0; }
 
+/* 제휴 고지 · 글 태그 */
+.article .disclosure {
+  margin: 22px 0 30px; padding: 14px 18px; border-radius: var(--radius-sm);
+  background: rgba(245, 158, 11, 0.1); border: 1px dashed rgba(183, 74, 58, 0.36);
+  font-size: 14.2px; line-height: 1.65; color: var(--brown);
+}
+.article .disclosure strong { display: block; margin-bottom: 4px; color: var(--coral); font-size: 14.4px; }
+.article .post-tags {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 0; padding: 0; list-style: none;
+  border-top: 1px solid var(--line); padding-top: 22px;
+}
+.article .post-tags li {
+  margin: 0; padding: 6px 13px; border-radius: 999px; font-size: 13px;
+  background: var(--cream); border: 1px solid rgba(245, 158, 11, 0.28); color: var(--brown); font-weight: 600;
+}
+.article .post-tags li::marker { content: none; }
+
 .table-scroll { overflow-x: auto; margin: 26px 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
 table.data {
   width: 100%; border-collapse: collapse; font-size: 14.6px; min-width: 520px;
