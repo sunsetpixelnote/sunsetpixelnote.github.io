@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# 이미지·CSS·JS도 검색엔진이 읽을 수 있게 열어 둡니다.
+Allow: /assets/
+
+Sitemap: https://sunsetpixelnote.github.io/sitemap.xml
