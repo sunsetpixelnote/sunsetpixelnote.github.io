@@ -45,6 +45,10 @@
   display: inline; margin: 0; font-size: inherit; font-weight: 700;
   letter-spacing: -0.01em; text-transform: none; color: var(--plum);
 }
+/* 5열 비교표: 데스크톱에서도 컬럼 폭을 고정해 가로 스크롤 없이 한 화면에 들어오도록 */
+.article .table-scroll table.data.humid { table-layout: fixed; width: 100%; min-width: 0; }
+.article .table-scroll table.data.humid thead th { white-space: normal; word-break: keep-all; line-height: 1.45; }
+.article .table-scroll table.data.humid td { word-break: keep-all; }
 .article .table-scroll table.data.humid th:nth-child(1), .article .table-scroll table.data.humid td:nth-child(1) { width: 16%; }
 .article .table-scroll table.data.humid th:nth-child(2), .article .table-scroll table.data.humid td:nth-child(2) { width: 21%; }
 .article .table-scroll table.data.humid th:nth-child(3), .article .table-scroll table.data.humid td:nth-child(3) { width: 21%; }
