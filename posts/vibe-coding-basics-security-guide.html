@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>말로 만드는 코딩, 바이브코딩 — 뜻·기원부터 한계와 공개 전 점검까지 | 노을빛 픽셀노트</title>
+<meta name="description" content="바이브코딩은 자연어로 부탁하면 AI가 코드를 써 주는 방식입니다. 코딩과 프로그래밍의 차이, 파이썬·HTML·자바스크립트의 쓰임, 안드레 카파시가 2025년 2월 처음 던진 말과 콜린스 사전 올해의 단어 선정, METR·Veracode 연구가 보여 준 한계, 공개 전 다섯 가지 점검까지 2027년 1월 기준으로 정리했습니다.">
+<meta name="keywords" content="바이브코딩, 바이브코딩 뜻, AI 코딩, 코딩 뜻, 프로그래밍 뜻, 코딩 공부, 안드레 카파시, 콜린스 올해의 단어, 파이썬, HTML, 자바스크립트, Veracode, METR">
+<meta name="theme-color" content="#3b1a33">
+<link rel="canonical" href="https://sunsetpixelnote.github.io/posts/vibe-coding-basics-security-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="노을빛 픽셀노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="말로 만드는 코딩, 바이브코딩 — 뜻·기원부터 한계와 공개 전 점검까지">
+<meta property="og:description" content="자연어로 부탁하면 AI가 코드를 써 주는 바이브코딩. 이름이 붙은 2025년 2월의 글, 콜린스 올해의 단어, 공부법의 변화와 작은 활용 예시, 그리고 보안·개인정보·유지보수에서 조심할 점을 정리했습니다.">
+<meta property="og:url" content="https://sunsetpixelnote.github.io/posts/vibe-coding-basics-security-guide.html">
+<meta property="og:image" content="https://sunsetpixelnote.github.io/assets/img/vibe-coding-hero.webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="article:published_time" content="2027-01-02T03:20:00+09:00">
+<meta property="article:section" content="테크 · AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="말로 만드는 코딩, 바이브코딩 — 뜻·기원부터 한계와 공개 전 점검까지">
+<meta name="twitter:description" content="바이브코딩의 뜻과 기원, 코딩·프로그래밍의 차이, 작은 활용 예시, 보안 한계와 공개 전 다섯 가지 점검을 한 번에 정리했습니다.">
+<meta name="twitter:image" content="https://sunsetpixelnote.github.io/assets/img/vibe-coding-hero.webp">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+/* [이 페이지 전용] '한눈에 보기' 박스 타이포 균형, 기준 시점 안내 박스, 언어·예시 표 너비, 요청 예시 상자 */
+.article .summary { padding: 22px 26px 24px; font-size: 16.4px; line-height: 1.78; }
+.article .summary > strong {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 12px; font-size: 15px; font-weight: 800;
+  letter-spacing: 0; text-transform: none; color: var(--coral);
+}
+.article .summary > strong::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--sunset); flex: none;
+}
+.article .summary ul { margin: 0; padding-left: 20px; }
+.article .summary li { margin: 8px 0; padding-left: 2px; }
+.article .summary li strong {
+  display: inline; margin: 0; font-size: inherit; font-weight: 700;
+  letter-spacing: -0.01em; text-transform: none; color: var(--plum);
+}
+.article .basis {
+  margin: 22px 0 30px; padding: 15px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--cream); border: 1px solid rgba(245, 158, 11, 0.28);
+  border-left: 4px solid var(--amber);
+  font-size: 14.4px; line-height: 1.68; color: var(--brown);
+}
+.article .basis strong { display: block; margin-bottom: 4px; color: var(--coral); font-size: 14px; letter-spacing: 0.02em; }
+.article .table-note { margin: -10px 0 24px; font-size: 13.8px; line-height: 1.65; color: var(--muted); }
+.article .prompt-example {
+  margin: 18px 0 24px; padding: 15px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--cream); border-left: 4px solid var(--coral);
+  font-size: 15.2px; line-height: 1.72; color: var(--brown);
+}
+.article .prompt-example strong { display: block; margin-bottom: 4px; color: var(--coral); font-size: 13.6px; letter-spacing: 0.02em; }
+/* 언어 3종 표 */
+.article .table-scroll table.data.vc-lang { table-layout: fixed; width: 100%; min-width: 0; }
+.article .table-scroll table.data.vc-lang thead th { white-space: normal; word-break: keep-all; line-height: 1.45; }
+.article .table-scroll table.data.vc-lang td { word-break: keep-all; vertical-align: top; }
+.article .table-scroll table.data.vc-lang th:nth-child(1), .article .table-scroll table.data.vc-lang td:nth-child(1) { width: 19%; }
+.article .table-scroll table.data.vc-lang th:nth-child(2), .article .table-scroll table.data.vc-lang td:nth-child(2) { width: 37%; }
+.article .table-scroll table.data.vc-lang th:nth-child(3), .article .table-scroll table.data.vc-lang td:nth-child(3) { width: 44%; }
+/* 활용 예시 표 */
+.article .table-scroll table.data.vc-idea { table-layout: fixed; width: 100%; min-width: 0; }
+.article .table-scroll table.data.vc-idea thead th { white-space: normal; word-break: keep-all; line-height: 1.45; }
+.article .table-scroll table.data.vc-idea td { word-break: keep-all; vertical-align: top; }
+.article .table-scroll table.data.vc-idea th:nth-child(1), .article .table-scroll table.data.vc-idea td:nth-child(1) { width: 24%; }
+.article .table-scroll table.data.vc-idea th:nth-child(2), .article .table-scroll table.data.vc-idea td:nth-child(2) { width: 76%; }
+@media (max-width: 760px) {
+  .article .summary { padding: 20px 20px 22px; font-size: 15.8px; }
+  .article .basis { padding: 13px 15px; font-size: 13.8px; }
+  .article .prompt-example { padding: 13px 15px; font-size: 14.4px; }
+  /* 모바일에서도 표가 가로 스크롤 없이 한 화면에 들어오도록 */
+  .article .table-scroll table.data { min-width: 0; table-layout: fixed; font-size: 12px; line-height: 1.55; }
+  .article .table-scroll table.data th, .article .table-scroll table.data td { padding: 8px 5px; word-break: keep-all; }
+  .article .table-scroll table.data thead th { white-space: normal; font-size: 11.4px; }
+  .article .table-scroll table.data td.hl { white-space: normal; font-size: 11.8px; }
+  .article .table-scroll table.data.vc-lang th:nth-child(1), .article .table-scroll table.data.vc-lang td:nth-child(1) { width: 20%; }
+  .article .table-scroll table.data.vc-lang th:nth-child(2), .article .table-scroll table.data.vc-lang td:nth-child(2) { width: 36%; }
+  .article .table-scroll table.data.vc-lang th:nth-child(3), .article .table-scroll table.data.vc-lang td:nth-child(3) { width: 44%; }
+  .article .table-scroll table.data.vc-idea th:nth-child(1), .article .table-scroll table.data.vc-idea td:nth-child(1) { width: 26%; }
+  .article .table-scroll table.data.vc-idea th:nth-child(2), .article .table-scroll table.data.vc-idea td:nth-child(2) { width: 74%; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "말로 만드는 코딩, 바이브코딩 — 뜻·기원부터 한계와 공개 전 점검까지",
+  "description": "자연어로 부탁하면 AI가 코드를 작성해 주는 바이브코딩의 뜻과 기원, 코딩·프로그래밍의 차이, 달라진 공부법, 작은 활용 예시, 보안·개인정보·유지보수 측면의 한계와 공개 전 체크리스트",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "inLanguage": "ko",
+  "keywords": "바이브코딩, 바이브코딩 뜻, AI 코딩, 코딩 뜻, 프로그래밍 뜻, 코딩 공부, 안드레 카파시, 콜린스 올해의 단어, 파이썬, HTML, 자바스크립트, Veracode, METR",
+  "author": {"@type": "Organization", "name": "노을빛 픽셀노트"},
+  "publisher": {"@type": "Organization", "name": "노을픽셀", "url": "https://ctee.kr/place/noeulpixel"},
+  "mainEntityOfPage": "https://sunsetpixelnote.github.io/posts/vibe-coding-basics-security-guide.html",
+  "image": "https://sunsetpixelnote.github.io/assets/img/vibe-coding-hero.webp"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="노을빛 픽셀노트 홈">
+      <span class="brand-sun" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">노을빛 픽셀노트</span>
+        <span class="brand-sub">Sunset Pixel Note</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../posts.html" aria-current="page">블로그 글</a>
+      <a href="../store.html">디지털 상점</a>
+      <a href="../about.html">소개</a>
+      <a class="nav-cta" href="https://ctee.kr/place/noeulpixel" target="_blank" rel="noopener">크티 상점 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="article-wrap">
+    <article class="article">
+      <header>
+        <p class="breadcrumb"><a href="../index.html">홈</a><span>/</span><a href="../posts.html">블로그 글</a><span>/</span>테크</p>
+        <p class="post-meta"><span class="post-tag">테크 · AI</span><span class="dot"></span><span>2027년 1월 2일</span><span class="dot"></span><span>읽는 데 6분</span></p>
+        <h1>말로 만드는 코딩, 바이브코딩 — 뜻·기원부터 한계와 공개 전 점검까지</h1>
+        <p class="lede">코드를 한 줄도 적어 본 적 없어도, 챗봇에게 만들고 싶은 것을 말로 요청하면 웹페이지나 작은 도구가 손에 들어옵니다. 이 흐름을 가리키는 말이 바이브코딩입니다. 다만 AI가 내놓은 코드는 돌아가는 것과 안전한 것이 서로 다른 이야기라서, 무엇이 되고 무엇을 경계해야 하는지까지 알아야 제 몫을 합니다. 코딩의 기본 개념과 바이브코딩의 유래, 바로 시도할 수 있는 예시, 공개 전에 확인할 항목을 차례로 정리했습니다.</p>
+      </header>
+
+      <div class="basis">
+        <strong>기준 시점 안내 — 2027년 1월 기준</strong>
+        안드레 카파시의 원문 게시물(2025년 2월), 콜린스 사전의 올해의 단어 발표(2025년 11월), METR 연구(arXiv:2507.09089), Veracode의 생성형 AI 코드 보안 보고서(2025년 본문과 같은 해 10월 업데이트)를 직접 확인해 정리했습니다. 모델과 도구의 성능은 빠르게 바뀌므로, 수치와 평가는 발표 시점의 결과로 읽어 주세요.
+      </div>
+
+      <figure>
+        <img src="../assets/img/vibe-coding-hero.webp" width="1600" height="900" alt="바이브코딩 대표 이미지 — 말로 만드는 코딩, 바이브코딩, 키워드 칩 코딩 기초·바이브코딩·보안 주의" fetchpriority="high">
+        <figcaption>노을빛 픽셀노트 제작. 코딩 기초·바이브코딩·보안 주의 세 칩을 담은 대표 이미지입니다.</figcaption>
+      </figure>
+
+      <div class="summary">
+        <strong>한눈에 보기</strong>
+        <ul>
+          <li><strong>코딩과 프로그래밍</strong> — 코딩은 프로그래밍 언어로 명령을 적는 단계이고, 프로그래밍은 설계·시험·수정·유지보수까지 묶은 전체 과정입니다. 실무에서는 두 낱말을 거의 같은 뜻으로 씁니다.</li>
+          <li><strong>자주 보는 언어 셋</strong> — 파이썬은 데이터 분석과 업무 자동화, AI에 쓰이고, HTML은 웹페이지의 뼈대를 잡으며, 자바스크립트는 브라우저에서 버튼과 움직임을 맡습니다.</li>
+          <li><strong>바이브코딩의 뜻</strong> — 자연어로 부탁하면 AI가 코드를 대신 작성하고, 실행 결과와 오류를 그대로 돌려주며 고쳐 가는 방식입니다. 2025년 2월 안드레 카파시가 X에 남긴 글에서 이름이 붙었고, 그해 11월 콜린스 사전은 이 말을 올해의 단어로 골랐습니다.</li>
+          <li><strong>달라진 공부법</strong> — 문법을 외워 손으로 치는 대신, 무엇을 만들지 정하고 결과를 검사하며 고칠 지점을 구체적으로 지시하는 일이 중심이 됩니다.</li>
+          <li><strong>주의할 점</strong> — Veracode가 2025년에 AI가 작성한 코드를 점검한 결과 45%에서 OWASP가 꼽은 10대 취약점 목록에 드는 약점이 나왔습니다. 비밀 값은 대화창에 넣지 말고, 원본과 백업을 남기며, 로그인·결제·개인정보가 들어가면 공개 전에 전문가 점검을 받습니다.</li>
+        </ul>
+      </div>
+
+      <figure>
+        <img src="../assets/img/vibe-coding-summary.webp" width="1080" height="1720" alt="코딩 기초부터 바이브코딩까지 요약표 — 코딩 기초 3줄, 바이브코딩이란, 흐름 4단계, 한계와 주의점 4가지" loading="lazy">
+        <figcaption>노을빛 픽셀노트 제작 · 2027년 1월 기준. 코딩 기초와 바이브코딩의 흐름·주의점을 한 장에 담은 요약표입니다. 위 '한눈에 보기' 상자와 같은 내용입니다.</figcaption>
+      </figure>
+
+      <h2>코딩과 프로그래밍, 어디서 갈리나</h2>
+      <p>코딩(coding)은 컴퓨터가 실행할 명령을 프로그래밍 언어의 규칙에 맞춰 줄줄이 적는 단계입니다. 파이썬이나 자바스크립트 같은 언어 이름이 여기에 붙습니다.</p>
+      <p>프로그래밍(programming)은 범위가 더 넓습니다. 무엇을 만들지 정하는 기획에서 출발해 구조를 설계하고, 코드를 적고, 돌려 보고, 틀린 곳을 고치고, 오래 쓰도록 손보는 과정 전체를 가리킵니다. 코딩은 프로그래밍의 한 대목이고, 일상에서는 두 낱말을 섞어 씁니다.</p>
+
+      <div class="table-scroll">
+        <table class="data vc-lang">
+          <caption>자주 보는 언어 셋 — 어디에 쓰나 (2027년 1월 기준)</caption>
+          <thead>
+            <tr><th>언어</th><th>주로 쓰는 곳</th><th>기억할 점</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="hl">파이썬</td><td>데이터 분석, 업무 자동화, AI 개발</td><td>문법이 짧고 읽기 쉬워 처음 배우는 언어로 자주 꼽힙니다.</td></tr>
+            <tr><td class="hl">HTML</td><td>웹 문서의 제목·문단·사진·표 배치</td><td>프로그래밍 언어라기보다 화면의 뼈대를 잡는 마크업 언어입니다.</td></tr>
+            <tr><td class="hl">자바스크립트</td><td>버튼, 애니메이션, 입력 확인 같은 화면 동작</td><td>브라우저 안에서 실행되어 웹페이지에 움직임을 붙입니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">세 언어의 역할은 자주 겹칩니다. 웹페이지 하나를 만들 때도 HTML로 틀을 잡고, 자바스크립트로 동작을 붙이고, 파이썬으로 뒤쪽 계산을 맡기는 식입니다.</p>
+
+      <h2>바이브코딩 — 자연어로 부탁하고, 돌려 보고, 다시 고친다</h2>
+      <p>바이브코딩(vibe coding)은 만들고 싶은 것을 사람 말로 설명하면 AI가 코드를 대신 작성해 주는 방식입니다. 영어 vibe는 '분위기'라는 뜻으로, 코드의 속을 따지기보다 그 흐름에 몸을 맡긴다는 뉘앙스가 담겨 있습니다.</p>
+      <p>이 이름은 안드레 카파시가 2025년 2월 X에 남긴 짧은 글에서 처음 나왔습니다. 오픈AI 창립 멤버이자 테슬라에서 AI를 이끌었던 그가 'AI에게 완전히 분위기를 맡기고 코드가 존재한다는 것조차 잊는 코딩'이라며, 오류 문구가 뜨면 복사해 그대로 붙여넣곤 한다고 적었습니다. 그는 주말에 곧 버릴 장난감 프로젝트에는 나쁘지 않다는 단서도 달았습니다.</p>
+      <p>그 뒤 이 말은 빠르게 퍼졌습니다. 2025년 11월 콜린스 사전은 'vibe coding'을 올해의 단어로 발표했습니다. 말로 부탁받은 AI가 코드를 대신 작성해 주는 일이라는 풀이도 함께 실렸습니다.</p>
+      <p>진행 방식은 단순합니다. 챗봇이나 코딩 도우미에게 원하는 것을 적고, 나온 코드를 실행한 다음, 화면에 뜬 결과나 오류 문구를 그대로 보여 주며 다시 손봐 달라고 하는 반복입니다. 코드를 직접 읽고 시험해 이해했다면 AI는 타이핑을 줄여 주는 조수에 가깝고, 읽지도 않은 코드를 일단 받아들이는 쪽이 카파시가 말한 원래 뜻에 가깝습니다.</p>
+
+      <h2>공부의 무게중심도 옮겨간다</h2>
+      <p>손으로 코드를 쓰던 시절에는 낱말의 철자와 괄호 짝을 외우고, 빨간 오류 문구를 앞에 두고 틀린 줄을 하나씩 짚어 내는 일이 기본기였습니다.</p>
+      <p>AI와 함께 만들 때는 힘의 배분이 달라집니다. 만들려는 것이 무엇인지 정하고, 나온 결과가 맞는지 확인하고, 고칠 곳을 정확히 짚어 요청하는 쪽에 무게가 실립니다. '버튼이 눌리지 않는다'는 한마디보다 '어떤 버튼을 누르면 어떤 문구가 뜬다'고 적어 그 부분만 바꿔 달라는 편이 훨씬 잘 통합니다. 용어를 몇 개 알아 두면 요구를 더 또렷하게 전달할 수 있습니다.</p>
+      <p>다만 AI가 언제나 시간을 아껴 주지는 않습니다. 2025년 공개된 METR 연구에서 숙련 개발자들이 오래 다뤄 온 큰 프로젝트에 AI 도구를 붙였더니, 작업 시간이 19% 더 길어졌습니다. 연구진은 새로 시작하는 작은 프로젝트라면 결과가 다를 수 있다고 덧붙였습니다.</p>
+
+      <h2>오늘 당장 해 볼 수 있는 작은 예시</h2>
+      <p>처음부터 거창한 서비스를 만들려 하기보다, 일상이나 직장에서 되풀이되는 불편 하나를 골라 보세요. 작을수록 어긋나도 부담이 없습니다.</p>
+
+      <div class="table-scroll">
+        <table class="data vc-idea">
+          <caption>바이브코딩으로 먼저 해 볼 만한 것들</caption>
+          <thead>
+            <tr><th>분야</th><th>예시</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="hl">업무·생활 도구</td><td>할 일 목록, 단위 변환 계산기, 간단한 가계부 표, 근무 시간을 적는 표</td></tr>
+            <tr><td class="hl">웹페이지</td><td>자기소개 한 장, 모임 안내문, 작은 행사 소개 페이지</td></tr>
+            <tr><td class="hl">반복 작업</td><td>엑셀 날짜 표시 형식 통일, 여러 파일의 이름을 한 번에 바꾸기, 글에서 이메일 주소만 골라내기</td></tr>
+            <tr><td class="hl">공부·글쓰기</td><td>맞춤법 검사, 퀴즈 내기, 긴 글을 짧게 줄여 읽는 연습</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">AI에게는 이렇게 부탁해 볼 수 있습니다. 조건을 구체적으로 적을수록 결과가 마음에 가깝게 나옵니다.</p>
+
+      <div class="prompt-example">
+        <strong>요청 예시</strong>
+        "할 일을 적는 목록을 HTML 파일 하나로 만들어 주세요. 브라우저에서 열면 바로 쓸 수 있어야 하고, 항목을 적으면 아래로 쌓이며, 끝낸 항목은 줄이 그어지게 해 주세요. 저장은 이 브라우저 안에만 남게 해 주세요."
+      </div>
+
+      <p>파이썬 쪽으로는 폴더 속 파일들의 이름 맨 앞에 날짜를 덧붙이는 스크립트를 부탁해 보는 것도 좋은 연습입니다. 챗봇에 요청을 적는 요령부터 익히고 싶다면 <a href="ai-4-comparison-guide.html">챗GPT·클로드·제미나이·피클, AI 4종 비교 가이드</a>를 먼저 읽어 보세요.</p>
+      <p>같은 결로 만든 작은 도구의 예로는 <a href="worklog-table-pickle-mini-app-guide.html">피클 미니앱 '작업 기록표' 사용 정리</a>가 있습니다. 시작·종료 두 버튼으로 시간을 남기고, 하루의 경계와 작업 칩을 내 근무에 맞춘 뒤, 완료 한 번으로 시간·작업 두 열의 표 이미지를 저장하는 앱입니다. 한 파일짜리 도구가 실제로 어떻게 쓰이는지 엿볼 수 있습니다.</p>
+
+      <h2>작동한다고 안전한 것은 아니다</h2>
+      <p>바이브코딩은 빠릅니다. 그러나 화면에서 버튼이 눌린다는 사실이 그 코드가 안전하다는 뜻은 아닙니다.</p>
+
+      <h3>보안 — AI가 쓴 코드의 절반 가까이에서 약점이 나왔다</h3>
+      <p>보안 연구기업 Veracode는 2025년에 80개의 보안 과제를 주고 100개가 넘는 AI 모델이 작성한 코드를 점검했습니다. 그 결과 45%에서 OWASP가 꼽은 10대 취약점 목록에 드는 약점이 발견됐습니다. 같은 해 10월 업데이트에서는 최신 모델 몇몇이 70% 안팎까지 나아졌지만, 어느 모델이든 늘 안전한 코드만 내놓는 경지에 이른 것은 아니었습니다.</p>
+
+      <h3>개인정보 — 비밀 값은 대화창에 넣지 않는다</h3>
+      <p>고객 명단이나 비밀번호, API 키처럼 공개되면 안 되는 값은 AI 대화창에 붙여 넣지 마세요. 서비스마다 입력한 내용을 얼마나 보관하고 학습에 쓰는지 방침이 다르므로 한 번쯤 확인해 두는 편이 좋습니다.</p>
+
+      <h3>유지보수 — 읽지 않은 코드는 고치기 어렵다</h3>
+      <p>코드를 한 번도 들여다보지 않은 채 내놓으면, 나중에 고장이 났을 때 어디가 문제인지 짚기 어렵습니다. 파일을 여러 버전으로 복사해 두고 바뀐 내용을 적어 두면 처음 상태로 되돌리기 쉽습니다.</p>
+      <p>공개 전에 한 번 더 생각할 대목이 있습니다. 로그인과 결제, 개인정보 보관이 필요한 도구라면 사정이 다릅니다. 작은 도구로 감각을 익힌 다음, 공개 전에 전문가 점검을 한 번 거치는 편이 안전합니다.</p>
+
+      <h2>공개 전 점검 체크리스트 — 다섯 가지만 확인하세요</h2>
+      <p>남에게 보여 주기 전에 아래 다섯 줄을 차례로 점검해 보세요.</p>
+      <ul class="checklist">
+        <li>비밀번호, 고객 명단, API 키 같은 비밀 값을 AI 대화에 넣지 않았는가?</li>
+        <li>어디서 받았는지 모르는 코드나 브라우저 확장 프로그램을 그대로 돌리지 않았는가?</li>
+        <li>원본 파일과 백업이 그대로 남아 있는가?</li>
+        <li>스마트폰 화면에서도 열어 보고 글자와 버튼이 깨지지 않는가?</li>
+        <li>로그인·결제·개인정보가 들어가는가? 그렇다면 전문가의 점검을 한 번 받는가?</li>
+      </ul>
+
+      <h2>어떤 일에 맞고, 어떤 일에는 먼저 점검이 필요한가</h2>
+      <p>나만 쓰는 자그마한 도구, 며칠이면 끝나는 짧은 시도, 자주 되풀이되는 사무를 덜어 주는 스크립트처럼 잘못돼도 잃는 것이 적은 작업에는 바이브코딩이 잘 맞습니다. 반대로 돈이나 개인정보가 오가는 서비스, 여러 사람이 길게 쓰는 서비스라면 설계와 점검을 먼저 갖추는 편이 낫습니다.</p>
+
+      <h2>자주 묻는 질문 세 가지</h2>
+
+      <h3>코딩을 배운 적 없어도 바이브코딩을 쓸 수 있나요?</h3>
+      <p>문법을 외우지 않아도 첫 결과물을 만들 수 있습니다. 다만 용어를 몇 가지 알아 두면 요청이 정확해지고, 결과가 의도와 맞는지 판단하는 눈이 생깁니다. AI가 쓴 코드를 한 번도 읽지 않은 채 계속 쌓으면 나중에 손보기 어려워지므로, 작은 것부터 읽어 보는 습관이 도움이 됩니다.</p>
+
+      <h3>AI를 쓰면 작업 시간이 항상 줄어드나요?</h3>
+      <p>꼭 그렇지는 않습니다. METR 연구에서는 숙련 개발자가 큰 프로젝트에서 AI 도구를 쓴 쪽이 19% 더 오래 걸렸습니다. 새 프로젝트나 작은 도구에서는 경험이 다를 수 있으므로, 시간이 줄었는지는 스스로 재어 보는 편이 좋습니다.</p>
+
+      <h3>개인정보가 드는 도구는 언제 공개해도 될까요?</h3>
+      <p>로그인, 결제, 고객 정보 보관이 들어가면 개인용 도구와는 위험이 다릅니다. 혼자 쓰는 단계에서 충분히 시험한 뒤, 공개 전에는 보안과 개인정보 처리를 아는 전문가에게 점검을 받으세요. 비밀 값은 대화창에 넣지 말고, 원본과 백업은 따로 남겨 둡니다.</p>
+
+      <h2>정리</h2>
+      <p>바이브코딩은 코딩의 문턱을 크게 낮췄습니다. 말로 부탁하고, 결과를 확인하고, 고칠 곳을 짚어 다시 부탁하는 이 반복만으로도 생활 속 작은 불편을 하나씩 줄일 수 있습니다. 다만 AI가 내준 코드가 안전한지, 나중에 내가 손볼 수 있는지는 별개의 문제입니다.</p>
+      <p>처음이라면 오늘 눈에 밟히는 일 하나를 골라, 브라우저에서 바로 열리는 파일 하나로 부탁해 보세요. 나온 결과를 보고 다시 손봐 달라고 요청하는 과정 자체가 연습입니다.</p>
+
+      <h3>참고한 자료</h3>
+      <ul>
+        <li><a href="https://simonwillison.net/2025/Feb/6/andrej-karpathy/" target="_blank" rel="noopener">Simon Willison — Andrej Karpathy's vibe coding post (2025년 2월)</a></li>
+        <li><a href="https://arstechnica.com/ai/2025/03/is-vibe-coding-with-ai-gnarly-or-reckless-maybe-some-of-both/" target="_blank" rel="noopener">Ars Technica — Is vibe coding with AI gnarly or reckless? (2025년 3월)</a></li>
+        <li><a href="https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2025-ai-meets-authenticity-as-society-shifts/" target="_blank" rel="noopener">Collins Dictionary — Word of the Year 2025</a></li>
+        <li><a href="https://arxiv.org/abs/2507.09089" target="_blank" rel="noopener">METR — Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity</a></li>
+        <li><a href="https://www.veracode.com/wp-content/uploads/2025_GenAI_Code_Security_Report_Final.pdf" target="_blank" rel="noopener">Veracode — 2025 GenAI Code Security Report</a></li>
+        <li><a href="https://www.veracode.com/wp-content/uploads/October-2025-GenAI-Code-Security-Report-Update.pdf" target="_blank" rel="noopener">Veracode — 2025년 10월 GenAI Code Security Report 업데이트</a></li>
+        <li><a href="https://developer.mozilla.org/ko/docs/Learn_web_development/Core/Scripting/What_is_JavaScript" target="_blank" rel="noopener">MDN — JavaScript란?</a></li>
+      </ul>
+
+      <ul class="post-tags" aria-label="글 태그">
+        <li>바이브코딩</li>
+        <li>AI코딩</li>
+        <li>코딩뜻</li>
+        <li>프로그래밍</li>
+        <li>파이썬</li>
+        <li>HTML</li>
+        <li>자바스크립트</li>
+        <li>프롬프트</li>
+      </ul>
+    </article>
+
+    <nav class="article-nav" aria-label="다른 글">
+      <a href="ai-4-comparison-guide.html"><span>AI</span>챗GPT·클로드·제미나이·피클, AI 4종 비교 가이드</a>
+      <a href="worklog-table-pickle-mini-app-guide.html"><span>생활 · 미니앱</span>근무 시간을 손으로 적지 않아도 되는 이유 — 피클 미니앱 '작업 기록표' 사용 정리</a>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-sun" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-name">노을빛 픽셀노트</span>
+            <span class="brand-sub">Sunset Pixel Note</span>
+          </span>
+        </a>
+        <p>2027년 달력, 엑셀 서식, 생활 정보를 직접 만들고 정리하는 공간입니다. 상품은 노을픽셀 이름으로 크티(CTEE)에서 판매합니다.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>둘러보기</h4>
+          <ul>
+            <li><a href="../posts.html">블로그 글</a></li>
+            <li><a href="../store.html">디지털 상점</a></li>
+            <li><a href="../about.html">소개</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>바로가기</h4>
+          <ul>
+            <li><a href="https://blog.naver.com/wsekw" target="_blank" rel="noopener">네이버 블로그 ↗</a></li>
+            <li><a href="https://ctee.kr/place/noeulpixel" target="_blank" rel="noopener">크티 상점 ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 노을빛 픽셀노트 · 노을픽셀</span>
+      <span>상품 결제·다운로드·환불은 크티(CTEE) 정책을 따릅니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
